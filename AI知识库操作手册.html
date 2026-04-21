@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能助手平台 - 用户操作手册</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#fefcf6;color:#4a3518;line-height:1.75}
+
+/* === 侧边栏 === */
+.sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:linear-gradient(180deg,#fdf6e8,#faf0dc);border-right:1px solid #e8d8b8;overflow-y:auto;z-index:50;padding-bottom:40px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ddd0b8;border-radius:2px}
+.brand{padding:22px 20px;border-bottom:1px solid #e8d8b8;background:linear-gradient(135deg,rgba(200,140,40,.08),rgba(220,160,60,.04))}
+.brand h2{font-size:15px;color:#5a4020;display:flex;align-items:center;gap:9px;font-weight:700}
+.brand .logo-i{width:28px;height:28px;background:linear-gradient(135deg,#d0952a,#e8b040);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.brand p{font-size:11px;color:#a09070;margin-top:3px}
+.nav-sec{padding:12px 0}
+.nav-lbl{padding:5px 18px;font-size:10px;font-weight:800;color:#a09070;text-transform:uppercase;letter-spacing:1.5px}
+.nav-a{display:flex;align-items:center;gap:8px;padding:8px 18px;color:#7a6848;font-size:13px;text-decoration:none;cursor:pointer;border-left:3px solid transparent;transition:all .12s}
+.nav-a:hover{background:rgba(200,140,40,.06);color:#5a4020}
+.nav-a.act{background:linear-gradient(90deg,rgba(200,140,40,.1),transparent);color:#b07818;border-left-color:#d0952a;font-weight:700}
+.nav-ic{width:18px;text-align:center;font-size:14px}
+.nav-ct{margin-left:auto;font-size:10px;background:#f0e4cc;color:#a09070;padding:1px 7px;border-radius:10px;font-weight:600}
+
+/* === 主内容 === */
+.main{margin-left:260px;padding:32px 48px 60px;max-width:940px}
+
+/* === 页头 === */
+.page-hd{background:linear-gradient(135deg,#fdf0d8,#fef6e8);border:1px solid #e8d8b8;border-radius:14px;padding:28px 30px;margin-bottom:36px}
+.page-hd h1{font-size:26px;color:#4a3518;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.page-hd p{color:#8a7558;font-size:14px}
+.tags{display:flex;gap:7px;margin-top:10px}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+.t-am{background:rgba(200,140,40,.1);color:#a07818;border:1px solid rgba(200,140,40,.25)}
+.t-wa{background:rgba(210,140,60,.1);color:#a07028;border:1px solid rgba(210,140,60,.25)}
+.t-br{background:rgba(180,120,40,.1);color:#8a6018;border:1px solid rgba(180,120,40,.25)}
+
+/* === 章节 === */
+.ch{scroll-margin-top:20px}
+h2.sec{font-size:20px;color:#4a3518;margin:36px 0 14px;display:flex;align-items:center;gap:9px;padding-top:28px;border-top:1px solid #e8d8b8}
+h2.sec:first-of-type{border-top:none;padding-top:0}
+.sec-i{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.i-am{background:#fde8c8}.i-or{background:#fde0c0}.i-co{background:#fce0d8}.i-wa{background:#fce8d0}.i-gr{background:#e8f5e0}
+h3{font-size:16px;color:#5a4028;margin:22px 0 10px}
+h4{font-size:14px;color:#6d5030;margin:16px 0 8px}
+p{color:#6d5840;font-size:14px;margin-bottom:10px}
+ul,ol{color:#6d5840;padding-left:22px;margin-bottom:10px;font-size:14px}
+li{margin-bottom:5px}
+strong{color:#4a3518}
+
+/* === 步骤卡片 === */
+.steps{margin:14px 0}
+.step{display:flex;gap:14px;padding:13px 15px;margin-bottom:5px;background:#fff;border-radius:9px;border:1px solid #e8d8c0;transition:all .15s}
+.step:hover{border-color:#d0952a;box-shadow:0 2px 10px rgba(200,140,40,.06)}
+.sn{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d0952a,#e8b040);color:#fff;font-weight:700;font-size:11px;flex-shrink:0}
+.st{flex:1}.st b{color:#4a3518;font-size:13px}.st p{color:#8a7558;font-size:12px;margin:2px 0 0}
+
+/* === 提示块 === */
+.tip,.warn,.danger{padding:13px 16px;border-radius:9px;margin:14px 0;font-size:13px;display:flex;gap:9px;align-items:flex-start}
+.tip{background:#fef6e8;border:1px solid #f0ddb8;color:#7a5828}
+.warn{background:#fef8ea;border:1px solid #e8d8a8;color:#6d5510}
+.danger{background:#fef2ee;border:1px solid #f0c8c0;color:#7a3028}
+.tip-i{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* === 功能网格 === */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.feat{background:#fff;border:1px solid #e8d8c0;border-radius:11px;padding:15px;transition:all .2s}
+.feat:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(180,120,40,.07);border-color:#d0952a}
+.feat .fh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.feat .fi{font-size:20px}.feat .ft{font-size:14px;font-weight:700;color:#4a3518}
+.feat .fd{font-size:12px;color:#a09070}
+
+/* === 表格 === */
+table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;font-size:13px;border-radius:9px;overflow:hidden;border:1px solid #e8d8c0}
+th{background:#fdf0d8;color:#7a5020;padding:9px 13px;text-align:left;font-weight:700}
+td{padding:9px 13px;border-top:1px solid #f0e8d8;color:#6d5840}
+tr:nth-child(even) td{background:#fefaf2}
+tr:hover td{background:#fef6e8}
+code{background:#fde8c8;color:#a06818;padding:2px 5px;border-radius:3px;font-size:12px}
+
+/* === 状态标签 === */
+.st-s,.st-w,.st-e,.st-i{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600}
+.st-s{background:#e8f5e0;color:#3a7a28}.st-w{background:#fef4d8;color:#8a6810}.st-e{background:#fee8e4;color:#a83828}.st-i{background:#fde8c8;color:#a06818}
+.st-s::before,.st-w::before,.st-e::before,.st-i::before{content:'';width:5px;height:5px;border-radius:50%}
+.st-s::before{background:#4aa030}.st-w::before{background:#c09018}.st-e::before{background:#c04030}.st-i::before{background:#c08020}
+
+.kbd{display:inline-block;padding:1px 6px;background:#fdf0d8;border:1px solid #e0d0b8;border-radius:3px;font-size:11px;color:#5a4028;font-family:monospace;font-weight:600;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.progress-bar{height:5px;background:#f0e8d8;border-radius:3px;margin:5px 0;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#d0952a,#e8b848)}
+
+/* === UI 示意图 === */
+.ui-fig{margin:18px 0;text-align:center}
+.ui-fig svg{max-width:100%;height:auto;border-radius:10px;border:1px solid #e8d8c0;box-shadow:0 4px 16px rgba(180,120,40,.06)}
+.ui-cap{font-size:12px;color:#a09070;margin-top:8px;font-style:italic}
+
+/* === 分割线 === */
+.divider{border:none;border-top:1px solid #e8d8b8;margin:36px 0}
+
+@media print{.sidebar{display:none}.main{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- 侧边栏 -->
+<nav class="sidebar">
+  <div class="brand"><h2><span class="logo-i">AI</span> 智能助手平台</h2><p>用户操作手册 v1.0 | 2026-03-18</p></div>
+  <div class="nav-sec">
+    <div class="nav-lbl">入门指南</div>
+    <a class="nav-a act" href="#ch1"><span class="nav-ic">🚀</span> 快速入门</a>
+    <a class="nav-a" href="#ch2"><span class="nav-ic">🔐</span> 登录与账户</a>
+    <a class="nav-a" href="#ch3"><span class="nav-ic">🏠</span> 首页概览</a>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">核心功能</div>
+    <a class="nav-a" href="#ch4"><span class="nav-ic">💬</span> AI 对话 <span class="nav-ct">8</span></a>
+    <a class="nav-a" href="#ch5"><span class="nav-ic">📚</span> 知识库管理 <span class="nav-ct">7</span></a>
+    <a class="nav-a" href="#ch6"><span class="nav-ic">📁</span> 文件操作 <span class="nav-ct">8</span></a>
+    <a class="nav-a" href="#ch7"><span class="nav-ic">🤝</span> 分享与协作 <span class="nav-ct">5</span></a>
+    <a class="nav-a" href="#ch8"><span class="nav-ic">🏪</span> 知识广场</a>
+    <a class="nav-a" href="#ch9"><span class="nav-ic">💡</span> 知识库对话</a>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">更多功能</div>
+    <a class="nav-a" href="#ch10"><span class="nav-ic">🎙</span> 音频摘要</a>
+    <a class="nav-a" href="#ch11"><span class="nav-ic">📝</span> 灵感笔记</a>
+    <a class="nav-a" href="#ch12"><span class="nav-ic">👁</span> 文件预览</a>
+    <a class="nav-a" href="#ch13"><span class="nav-ic">✏️</span> 富文本编辑器</a>
+    <a class="nav-a" href="#ch14"><span class="nav-ic">📺</span> 直播与数字人</a>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">管理与移动端</div>
+    <a class="nav-a" href="#ch15"><span class="nav-ic">⚙️</span> 管理后台</a>
+    <a class="nav-a" href="#ch16"><span class="nav-ic">📱</span> H5 移动端</a>
+  </div>
+  <div class="nav-sec">
+    <div class="nav-lbl">帮助</div>
+    <a class="nav-a" href="#ch17"><span class="nav-ic">❓</span> 常见问题</a>
+    <a class="nav-a" href="#ch18"><span class="nav-ic">📋</span> 附录</a>
+  </div>
+</nav>
+
+<!-- 主内容 -->
+<div class="main">
+
+<div class="page-hd">
+  <h1>🚀 智能助手平台 — 用户操作手册</h1>
+  <p>科大讯飞企业级 AI 应用平台，全面覆盖对话、知识库、音频摘要、笔记等功能</p>
+  <div class="tags"><span class="tag t-am">Web 端</span><span class="tag t-wa">H5 端</span><span class="tag t-br">v1.0</span></div>
+</div>
+
+<!-- ===================== 第1章 ===================== -->
+<h2 class="sec ch" id="ch1"><span class="sec-i i-am">🚀</span> 1. 快速入门</h2>
+
+<p>智能助手平台提供以下核心能力：</p>
+<div class="feats">
+  <div class="feat"><div class="fh"><span class="fi">💬</span><span class="ft">AI 对话</span></div><div class="fd">多轮对话，支持文本、图片、文件等多模态交互</div></div>
+  <div class="feat"><div class="fh"><span class="fi">📚</span><span class="ft">知识库管理</span></div><div class="fd">上传 20+ 格式文档，智能解析，文件夹与标签管理</div></div>
+  <div class="feat"><div class="fh"><span class="fi">🔍</span><span class="ft">知识库问答</span></div><div class="fd">基于知识库精准回答，支持多库联合检索</div></div>
+  <div class="feat"><div class="fh"><span class="fi">🎙</span><span class="ft">音频摘要</span></div><div class="fd">自动转录音频并生成要点摘要，支持多种音频格式</div></div>
+  <div class="feat"><div class="fh"><span class="fi">📝</span><span class="ft">灵感笔记</span></div><div class="fd">富文本编辑，自动保存，内容可关联到知识库</div></div>
+  <div class="feat"><div class="fh"><span class="fi">👁</span><span class="ft">文件预览</span></div><div class="fd">在线预览 PDF、Word、Excel、PPT 等多种格式</div></div>
+</div>
+
+<p>下图展示了系统的整体布局结构：</p>
+<div class="ui-fig">
+<svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <!-- 外框 -->
+  <rect x="1" y="1" width="778" height="418" rx="10" fill="#fefcf6" stroke="#e0d0b8"/>
+  <!-- 顶部导航 -->
+  <rect x="1" y="1" width="778" height="48" rx="10" fill="#fff"/>
+  <rect x="1" y="39" width="778" height="10" fill="#fff"/>
+  <line x1="1" y1="49" x2="779" y2="49" stroke="#e8d8c0"/>
+  <circle cx="28" cy="25" r="14" fill="#e8b040"/>
+  <text x="28" y="29" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">AI</text>
+  <text x="50" y="30" fill="#5a4020" font-size="13" font-weight="700">智能助手平台</text>
+  <!-- 用户头像 -->
+  <circle cx="746" cy="25" r="14" fill="#f0ddb8"/>
+  <text x="746" y="29" text-anchor="middle" fill="#8a6818" font-size="10">张</text>
+  <text x="700" y="30" fill="#8a7558" font-size="11" text-anchor="end">张三</text>
+  <!-- 左侧菜单 -->
+  <rect x="1" y="49" width="58" height="370" fill="#fdf6e8"/>
+  <line x1="59" y1="49" x2="59" y2="419" stroke="#e8d8c0"/>
+  <!-- 菜单图标 -->
+  <rect x="14" y="68" width="30" height="30" rx="7" fill="#e8b040" opacity=".12"/>
+  <text x="29" y="88" text-anchor="middle" font-size="16">🏠</text>
+  <rect x="14" y="108" width="30" height="30" rx="7" fill="transparent"/>
+  <text x="29" y="128" text-anchor="middle" font-size="16">💬</text>
+  <rect x="14" y="148" width="30" height="30" rx="7" fill="transparent"/>
+  <text x="29" y="168" text-anchor="middle" font-size="16">📚</text>
+  <rect x="14" y="188" width="30" height="30" rx="7" fill="transparent"/>
+  <text x="29" y="208" text-anchor="middle" font-size="16">🎙</text>
+  <rect x="14" y="228" width="30" height="30" rx="7" fill="transparent"/>
+  <text x="29" y="248" text-anchor="middle" font-size="16">📝</text>
+  <!-- 标注 -->
+  <text x="29" y="290" text-anchor="middle" fill="#b09880" font-size="9">菜单栏</text>
+  <!-- 主内容区 -->
+  <rect x="59" y="49" width="720" height="370" fill="#f5f7fa" rx="0"/>
+  <!-- 欢迎文字 -->
+  <text x="90" y="84" fill="#3d2e1e" font-size="18" font-weight="700">👋 下午好，张三</text>
+  <!-- 三列布局 -->
+  <rect x="80" y="100" width="210" height="200" rx="10" fill="#fff" stroke="#e8d8c0"/>
+  <text x="100" y="124" fill="#5a4020" font-size="12" font-weight="700">🛠 效率工具</text>
+  <rect x="100" y="138" width="170" height="28" rx="6" fill="#fef6e8"/>
+  <text x="114" y="156" fill="#8a6818" font-size="11">📄 文档写作</text>
+  <rect x="100" y="172" width="170" height="28" rx="6" fill="#fef6e8"/>
+  <text x="114" y="190" fill="#8a6818" font-size="11">🔍 智能搜索</text>
+  <rect x="100" y="206" width="170" height="28" rx="6" fill="#fef6e8"/>
+  <text x="114" y="224" fill="#8a6818" font-size="11">📊 数据分析</text>
+  <rect x="100" y="240" width="170" height="28" rx="6" fill="#fef6e8"/>
+  <text x="114" y="258" fill="#8a6818" font-size="11">🎨 PPT 生成</text>
+
+  <rect x="300" y="100" width="210" height="200" rx="10" fill="#fff" stroke="#e8d8c0"/>
+  <text x="320" y="124" fill="#5a4020" font-size="12" font-weight="700">💡 推荐问题</text>
+  <rect x="320" y="138" width="170" height="22" rx="4" fill="#fef8f0"/>
+  <text x="330" y="153" fill="#7a6040" font-size="10">如何提高会议效率？</text>
+  <rect x="320" y="166" width="170" height="22" rx="4" fill="#fef8f0"/>
+  <text x="330" y="181" fill="#7a6040" font-size="10">帮我写一份周报</text>
+  <rect x="320" y="194" width="170" height="22" rx="4" fill="#fef8f0"/>
+  <text x="330" y="209" fill="#7a6040" font-size="10">翻译这段英文</text>
+  <rect x="320" y="222" width="170" height="22" rx="4" fill="#fef8f0"/>
+  <text x="330" y="237" fill="#7a6040" font-size="10">解释量子计算的原理</text>
+
+  <rect x="520" y="100" width="210" height="200" rx="10" fill="#fff" stroke="#e8d8c0"/>
+  <text x="540" y="124" fill="#5a4020" font-size="12" font-weight="700">📅 今日日程</text>
+  <rect x="540" y="140" width="170" height="44" rx="6" fill="#fef6ec" stroke="#f0ddb8"/>
+  <text x="554" y="157" fill="#7a5020" font-size="10">10:00 产品评审会</text>
+  <text x="554" y="174" fill="#a09070" font-size="9">会议室 A301</text>
+  <rect x="540" y="192" width="170" height="44" rx="6" fill="#fef6ec" stroke="#f0ddb8"/>
+  <text x="554" y="209" fill="#7a5020" font-size="10">14:00 技术方案讨论</text>
+  <text x="554" y="226" fill="#a09070" font-size="9">线上会议</text>
+
+  <!-- 底部输入框 -->
+  <rect x="80" y="320" width="650" height="44" rx="10" fill="#fff" stroke="#d0c0a8"/>
+  <text x="100" y="347" fill="#b09880" font-size="12">输入你的问题，按 Enter 发送...</text>
+  <rect x="686" y="328" width="32" height="28" rx="6" fill="#e8b040"/>
+  <text x="702" y="346" text-anchor="middle" fill="#fff" font-size="12">→</text>
+
+  <!-- 标注箭头 -->
+  <text x="400" y="395" text-anchor="middle" fill="#b09880" font-size="10" font-style="italic">首页整体布局：左侧菜单 + 三列内容区 + 底部输入框</text>
+</svg>
+<div class="ui-cap">图 1-1：系统首页整体布局示意</div>
+</div>
+
+<div class="tip"><span class="tip-i">💡</span><div>建议使用 <strong>Chrome 90+</strong> 或 <strong>Edge 90+</strong> 浏览器以获得最佳体验。</div></div>
+
+<!-- ===================== 第2章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch2"><span class="sec-i i-or">🔐</span> 2. 登录与账户</h2>
+
+<h3>2.1 SSO 企业登录</h3>
+<p>系统默认使用 SSO（单点登录）方式，访问系统后自动跳转企业登录页面。</p>
+
+<div class="ui-fig">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="1" y="1" width="718" height="378" rx="12" fill="#f4faff" stroke="#d8e8f8"/>
+  <!-- 左侧轮播图 -->
+  <rect x="24" y="24" width="340" height="332" rx="15" fill="linear-gradient(135deg,#e8f0ff,#d0e4ff)" stroke="#c8d8f0"/>
+  <rect x="24" y="24" width="340" height="332" rx="15" fill="#e0ecff"/>
+  <text x="194" y="160" text-anchor="middle" fill="#6090c0" font-size="40">🤖</text>
+  <text x="194" y="195" text-anchor="middle" fill="#4878a8" font-size="14" font-weight="600">AI 智能助手</text>
+  <text x="194" y="215" text-anchor="middle" fill="#7898b8" font-size="11">让工作更高效、更智能</text>
+  <!-- 轮播指示器 -->
+  <circle cx="174" cy="340" r="4" fill="#4878a8"/>
+  <circle cx="190" cy="340" r="4" fill="#c0d0e0"/>
+  <circle cx="206" cy="340" r="4" fill="#c0d0e0"/>
+  <!-- 右侧登录表单 -->
+  <rect x="388" y="40" width="306" height="300" rx="16" fill="#fff" stroke="#e0d8d0"/>
+  <text x="541" y="82" text-anchor="middle" fill="#3d2e1e" font-size="20" font-weight="700">欢迎登录</text>
+  <!-- 标签 -->
+  <text x="541" y="112" text-anchor="middle" fill="#c06020" font-size="13" font-weight="600">账号密码登录</text>
+  <line x1="496" y1="118" x2="586" y2="118" stroke="#c06020" stroke-width="2"/>
+  <!-- 用户名输入 -->
+  <rect x="420" y="138" width="242" height="38" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="440" y="161" fill="#bbb" font-size="12">请输入用户名</text>
+  <!-- 密码输入 -->
+  <rect x="420" y="188" width="242" height="38" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="440" y="211" fill="#bbb" font-size="12">请输入密码</text>
+  <!-- 记住密码 -->
+  <rect x="420" y="238" width="12" height="12" rx="2" fill="#fff" stroke="#ccc"/>
+  <text x="438" y="249" fill="#8a8a8a" font-size="11">记住密码</text>
+  <!-- 登录按钮 -->
+  <rect x="420" y="264" width="242" height="40" rx="8" fill="linear-gradient(135deg,#3080e0,#1d76f2)"/>
+  <text x="541" y="289" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">登 录</text>
+</svg>
+<div class="ui-cap">图 2-1：登录页面 — 左侧轮播展示 + 右侧账号密码表单</div>
+</div>
+
+<div class="steps">
+  <div class="step"><div class="sn">1</div><div class="st"><b>访问系统地址</b><p>浏览器输入平台 URL，自动跳转 SSO 登录页</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="st"><b>输入企业凭据</b><p>填写账号和密码，点击「登录」按钮</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="st"><b>进入系统首页</b><p>验证通过后自动跳转至平台首页</p></div></div>
+</div>
+
+<div class="tip"><span class="tip-i">💡</span><div>如果您已在其他企业系统登录过，可能会自动免密登录（SSO 单点登录机制）。</div></div>
+
+<h3>2.2 退出登录</h3>
+<p>点击页面右上角 <strong>用户头像</strong>，在下拉菜单中选择「退出登录」。退出后本地登录状态将被清除。</p>
+
+<h3>2.3 登录过期处理</h3>
+<p>登录凭证过期后，系统会自动尝试刷新。若刷新失败，将跳转到登录页面，请重新登录。</p>
+
+<!-- ===================== 第3章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch3"><span class="sec-i i-wa">🏠</span> 3. 首页概览</h2>
+
+<p>登录成功后进入首页，页面包含三大区块：</p>
+<table>
+  <tr><th>区块</th><th>内容</th><th>说明</th></tr>
+  <tr><td>🛠 效率工具</td><td>工具卡片列表</td><td>快捷进入文档写作、智能搜索等</td></tr>
+  <tr><td>💡 推荐问题</td><td>热门/个性化问题</td><td>点击直接进入对话</td></tr>
+  <tr><td>📅 消息/日程</td><td>今日待办与日程</td><td>Tab 切换消息和日程</td></tr>
+</table>
+<p>页面底部有全局输入框，可随时输入问题开始对话。左侧菜单栏提供各功能的快捷入口，当前页面对应的菜单项高亮显示。</p>
+
+<!-- ===================== 第4章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch4"><span class="sec-i i-co">💬</span> 4. AI 对话</h2>
+
+<h3>4.1 对话界面</h3>
+
+<div class="ui-fig">
+<svg viewBox="0 0 740 440" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="1" y="1" width="738" height="438" rx="10" fill="#f5f7fa" stroke="#e0d0b8"/>
+  <!-- 顶栏 -->
+  <rect x="1" y="1" width="738" height="44" rx="10" fill="#fff"/>
+  <rect x="1" y="35" width="738" height="10" fill="#fff"/>
+  <line x1="1" y1="45" x2="739" y2="45" stroke="#eee"/>
+  <rect x="16" y="11" width="22" height="22" rx="5" fill="#e8f0ff"/>
+  <text x="27" y="26" text-anchor="middle" fill="#3080e0" font-size="13" font-weight="700">+</text>
+  <text x="46" y="28" fill="#3080e0" font-size="12" font-weight="600">新会话</text>
+  <line x1="96" y1="14" x2="96" y2="36" stroke="#eee"/>
+  <text x="370" y="28" text-anchor="middle" fill="#3d2e1e" font-size="13" font-weight="600">AI 对话</text>
+
+  <!-- 消息区域 -->
+  <!-- 用户消息 -->
+  <circle cx="688" cy="82" r="14" fill="#e8d8c0"/>
+  <text x="688" y="86" text-anchor="middle" fill="#8a6818" font-size="9" font-weight="600">我</text>
+  <rect x="460" y="68" width="216" height="32" rx="10" fill="#e8f0ff"/>
+  <text x="474" y="88" fill="#2060a0" font-size="12">帮我写一份项目周报</text>
+
+  <!-- AI回复 -->
+  <circle cx="30" cy="128" r="14" fill="#e8b040"/>
+  <text x="30" y="132" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">AI</text>
+  <rect x="52" y="114" width="500" height="150" rx="10" fill="#fff" stroke="#eee"/>
+  <text x="68" y="136" fill="#3d2e1e" font-size="12" font-weight="600">好的，以下是为您生成的项目周报模板：</text>
+  <text x="68" y="158" fill="#6d5840" font-size="11">📋 本周完成：</text>
+  <text x="82" y="176" fill="#6d5840" font-size="11">1. 完成用户模块的 API 联调</text>
+  <text x="82" y="194" fill="#6d5840" font-size="11">2. 修复知识库上传的 3 个 Bug</text>
+  <text x="82" y="212" fill="#6d5840" font-size="11">3. 优化对话页面的加载性能</text>
+  <text x="68" y="234" fill="#6d5840" font-size="11">📅 下周计划：</text>
+  <text x="82" y="252" fill="#6d5840" font-size="11">1. 完成音频摘要功能开发...</text>
+
+  <!-- 反馈按钮 -->
+  <text x="68" y="282" fill="#b0a090" font-size="11">👍</text>
+  <text x="92" y="282" fill="#b0a090" font-size="11">👎</text>
+  <text x="116" y="282" fill="#b0a090" font-size="11">📋 复制</text>
+
+  <!-- 知识库标签 -->
+  <rect x="30" y="340" width="680" height="26" rx="6" fill="#fef6e8" stroke="#f0ddb8"/>
+  <text x="44" y="357" fill="#a06818" font-size="10">📚 已选知识库：</text>
+  <rect x="145" y="343" width="90" height="20" rx="4" fill="#fff" stroke="#e0d0b8"/>
+  <text x="152" y="357" fill="#7a5020" font-size="10">产品文档库</text>
+  <text x="228" y="357" fill="#c0a080" font-size="10">×</text>
+  <rect x="244" y="343" width="80" height="20" rx="4" fill="#fff" stroke="#e0d0b8"/>
+  <text x="251" y="357" fill="#7a5020" font-size="10">技术Wiki</text>
+  <text x="318" y="357" fill="#c0a080" font-size="10">×</text>
+
+  <!-- 输入框 -->
+  <rect x="30" y="378" width="680" height="44" rx="10" fill="#fff" stroke="#d0c0a8"/>
+  <rect x="44" y="386" width="26" height="26" rx="6" fill="#fef6e8"/>
+  <text x="57" y="404" text-anchor="middle" font-size="13">📎</text>
+  <text x="82" y="404" fill="#b09880" font-size="12">输入你的问题，按 Enter 发送...</text>
+  <rect x="642" y="386" width="26" height="26" rx="6" fill="#fef6e8"/>
+  <text x="655" y="404" text-anchor="middle" font-size="13">🎤</text>
+  <rect x="676" y="386" width="28" height="28" rx="6" fill="#e8b040"/>
+  <text x="690" y="404" text-anchor="middle" fill="#fff" font-size="13">→</text>
+</svg>
+<div class="ui-cap">图 4-1：AI 对话界面 — 消息区域 + 知识库标签 + 底部输入框</div>
+</div>
+
+<h3>4.2 发送消息</h3>
+<div class="steps">
+  <div class="step"><div class="sn">1</div><div class="st"><b>输入问题</b><p>在底部输入框中输入文字（最多 3000 字）</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="st"><b>发送</b><p>按 <span class="kbd">Enter</span> 发送，按 <span class="kbd">Shift</span>+<span class="kbd">Enter</span> 换行</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="st"><b>查看回复</b><p>AI 回复会逐步流式展示在对话区域</p></div></div>
+</div>
+
+<h3>4.3 附件与文件</h3>
+<p>点击输入框左侧 <strong>📎 按钮</strong>，可选择「个人知识库」或「本地文件」上传图片、PDF等文件。AI 可基于文件内容回答问题。</p>
+
+<h3>4.4 选择知识库</h3>
+<p>点击输入框上方的知识库选择按钮，勾选一个或多个知识库。选中的知识库以标签形式显示，AI 会优先从中检索答案。点击标签上的 <strong>×</strong> 可取消选中。</p>
+
+<h3>4.5 AI 回复类型</h3>
+<table>
+  <tr><th>类型</th><th>说明</th><th>交互</th></tr>
+  <tr><td>文本</td><td>Markdown 渲染（标题、列表、加粗等）</td><td>复制</td></tr>
+  <tr><td>代码块</td><td>语法高亮 + 语言标识</td><td>一键复制</td></tr>
+  <tr><td>数学公式</td><td>KaTeX 渲染 LaTeX 公式</td><td>查看</td></tr>
+  <tr><td>思维导图</td><td>可缩放、拖拽的树形图</td><td>缩放 / 拖拽</td></tr>
+  <tr><td>表单</td><td>交互式输入（输入框、选择器等）</td><td>填写提交</td></tr>
+  <tr><td>音频/视频</td><td>内嵌播放器</td><td>播放控制</td></tr>
+  <tr><td>PPT 大纲</td><td>生成预览与进度</td><td>查看/下载</td></tr>
+</table>
+
+<h3>4.6 回复反馈</h3>
+<p>每条 AI 回复下方有 <strong>👍 赞</strong>、<strong>👎 踩</strong>、<strong>📋 复制</strong> 按钮，您的反馈有助于优化回复质量。</p>
+
+<h3>4.7 对话历史</h3>
+<p>点击顶部「新会话」旁的历史记录入口，可查看所有历史对话（按时间倒序），点击任意一条可加载完整对话内容并继续提问。</p>
+
+<!-- ===================== 第5章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch5"><span class="sec-i i-am">📚</span> 5. 知识库管理</h2>
+
+<h3>5.1 知识库界面</h3>
+
+<div class="ui-fig">
+<svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="1" y="1" width="758" height="418" rx="10" fill="#f5f7fa" stroke="#e0d0b8"/>
+  <!-- 左侧菜单 -->
+  <rect x="1" y="1" width="220" height="418" rx="10" fill="#fafbff"/>
+  <rect x="211" y="1" width="10" height="418" fill="#fafbff"/>
+  <line x1="221" y1="1" x2="221" y2="419" stroke="#e8e8f0"/>
+  <!-- 菜单标题 -->
+  <text x="20" y="30" fill="#4a3518" font-size="14" font-weight="700">📚 知识库</text>
+  <rect x="190" y="15" width="20" height="20" rx="4" fill="#e8f0ff"/>
+  <text x="200" y="30" text-anchor="middle" fill="#3080e0" font-size="12">◀</text>
+  <!-- 菜单项 -->
+  <rect x="12" y="46" width="198" height="32" rx="7" fill="rgba(5,109,255,.08)"/>
+  <text x="32" y="66" fill="#056DFF" font-size="12" font-weight="600">🏪 知识库广场</text>
+  <text x="32" y="96" fill="#5a4a40" font-size="12">👤 个人知识库</text>
+  <text x="46" y="122" fill="#7a6a60" font-size="11">📁 我管理的</text>
+  <text x="200" y="122" text-anchor="end" fill="#3080e0" font-size="14">+</text>
+  <!-- 知识库列表 -->
+  <rect x="46" y="134" width="160" height="24" rx="4" fill="rgba(5,109,255,.04)"/>
+  <text x="62" y="150" fill="#056DFF" font-size="11" font-weight="600">📘 产品文档库</text>
+  <text x="62" y="174" fill="#7a6a60" font-size="11">📗 技术 Wiki</text>
+  <text x="62" y="198" fill="#7a6a60" font-size="11">📙 培训资料</text>
+  <text x="46" y="228" fill="#7a6a60" font-size="11">🤝 协作空间</text>
+  <text x="46" y="254" fill="#7a6a60" font-size="11">⭐ 我收藏的</text>
+  <!-- 存储用量 -->
+  <rect x="12" y="380" width="198" height="30" rx="6" fill="#fef6e8"/>
+  <text x="22" y="399" fill="#a08018" font-size="10">存储用量: 486 MB / 2 GB</text>
+  <rect x="150" y="392" width="50" height="4" rx="2" fill="#f0e0c0"/>
+  <rect x="150" y="392" width="12" height="4" rx="2" fill="#e8b040"/>
+
+  <!-- 右侧内容 -->
+  <!-- 面包屑 -->
+  <text x="240" y="26" fill="#b09880" font-size="11">个人知识库</text>
+  <text x="310" y="26" fill="#b09880" font-size="11">›</text>
+  <text x="322" y="26" fill="#5a4020" font-size="11" font-weight="600">产品文档库</text>
+  <!-- 操作栏 -->
+  <rect x="240" y="38" width="70" height="26" rx="6" fill="#3080e0"/>
+  <text x="275" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">📤 上传</text>
+  <rect x="318" y="38" width="80" height="26" rx="6" fill="#fff" stroke="#ddd"/>
+  <text x="358" y="55" text-anchor="middle" fill="#5a4a40" font-size="11">📁 新建文件夹</text>
+  <rect x="680" y="40" width="22" height="22" rx="4" fill="#fff" stroke="#ddd"/>
+  <text x="691" y="55" text-anchor="middle" font-size="10">⊞</text>
+  <rect x="708" y="40" width="22" height="22" rx="4" fill="#e8f0ff" stroke="#c0d8f0"/>
+  <text x="719" y="55" text-anchor="middle" font-size="10">☰</text>
+
+  <!-- 文件卡片（网格视图） -->
+  <rect x="240" y="76" width="148" height="120" rx="8" fill="#fff" stroke="#e8e0d8"/>
+  <rect x="248" y="84" width="132" height="60" rx="5" fill="#fef0e0"/>
+  <text x="314" y="118" text-anchor="middle" font-size="22">📄</text>
+  <text x="256" y="162" fill="#4a3518" font-size="11" font-weight="600">需求文档.pdf</text>
+  <text x="256" y="180" fill="#a09080" font-size="9">2.3 MB · 2026-03-15</text>
+  <rect x="358" y="174" width="22" height="14" rx="3" fill="#e8f5e0"/>
+  <text x="369" y="184" text-anchor="middle" fill="#3a8028" font-size="8">已解析</text>
+
+  <rect x="398" y="76" width="148" height="120" rx="8" fill="#fff" stroke="#e8e0d8"/>
+  <rect x="406" y="84" width="132" height="60" rx="5" fill="#e8f0ff"/>
+  <text x="472" y="118" text-anchor="middle" font-size="22">📊</text>
+  <text x="414" y="162" fill="#4a3518" font-size="11" font-weight="600">数据报表.xlsx</text>
+  <text x="414" y="180" fill="#a09080" font-size="9">1.1 MB · 2026-03-14</text>
+  <rect x="516" y="174" width="22" height="14" rx="3" fill="#e8f5e0"/>
+  <text x="527" y="184" text-anchor="middle" fill="#3a8028" font-size="8">已解析</text>
+
+  <rect x="556" y="76" width="148" height="120" rx="8" fill="#fff" stroke="#e8e0d8"/>
+  <rect x="564" y="84" width="132" height="60" rx="5" fill="#fff0f0"/>
+  <text x="630" y="118" text-anchor="middle" font-size="22">📑</text>
+  <text x="572" y="162" fill="#4a3518" font-size="11" font-weight="600">API接口文档.docx</text>
+  <text x="572" y="180" fill="#a09080" font-size="9">856 KB · 2026-03-12</text>
+  <rect x="674" y="174" width="22" height="14" rx="3" fill="#fef4d8"/>
+  <text x="685" y="184" text-anchor="middle" fill="#8a6810" font-size="8">解析中</text>
+
+  <!-- 文件夹 -->
+  <rect x="240" y="210" width="148" height="100" rx="8" fill="#fff" stroke="#e8e0d8"/>
+  <text x="314" y="262" text-anchor="middle" font-size="28">📁</text>
+  <text x="256" y="290" fill="#4a3518" font-size="11" font-weight="600">历史版本</text>
+  <text x="256" y="302" fill="#a09080" font-size="9">3 个文件</text>
+
+  <text x="480" y="400" text-anchor="middle" fill="#b09880" font-size="10" font-style="italic">知识库文件管理界面：左侧菜单树 + 右侧文件卡片网格</text>
+</svg>
+<div class="ui-cap">图 5-1：知识库管理界面 — 左侧导航菜单 + 右侧文件网格视图</div>
+</div>
+
+<h3>5.2 左侧菜单分类</h3>
+<table>
+  <tr><th>分类</th><th>说明</th></tr>
+  <tr><td>🏪 知识库广场</td><td>浏览公开的知识库</td></tr>
+  <tr><td>👤 个人知识库 → 我管理的</td><td>您创建/被转让管理权的知识库</td></tr>
+  <tr><td>🤝 协作空间</td><td>他人分享给您的知识库</td></tr>
+  <tr><td>⭐ 我收藏的</td><td>您收藏的知识库</td></tr>
+</table>
+
+<h3>5.3 创建知识库</h3>
+<div class="steps">
+  <div class="step"><div class="sn">1</div><div class="st"><b>点击「+」按钮</b><p>在左侧菜单「我管理的」右侧点击新建</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="st"><b>填写信息</b><p>输入知识库名称，可选上传自定义封面（支持裁剪）</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="st"><b>确认创建</b><p>点击确认，知识库出现在「我管理的」列表中</p></div></div>
+</div>
+
+<h3>5.4 知识库操作</h3>
+<table>
+  <tr><th>操作</th><th>说明</th><th>权限</th></tr>
+  <tr><td>重命名</td><td>修改知识库名称</td><td>管理员</td></tr>
+  <tr><td>删除</td><td>删除整个知识库及所有文件</td><td>管理员</td></tr>
+  <tr><td>分享</td><td>生成链接或添加成员</td><td>管理员</td></tr>
+  <tr><td>收藏</td><td>添加到「我收藏的」</td><td>所有人</td></tr>
+  <tr><td>申请公开</td><td>提交到知识广场</td><td>管理员</td></tr>
+</table>
+<div class="danger"><span class="tip-i">🚨</span><div><strong>警告：</strong>删除知识库不可恢复，会同时删除库内所有文件。请确认备份后再操作。</div></div>
+
+<h3>5.5 视图切换</h3>
+<p>右上角提供 <strong>⊞ 网格视图</strong> 和 <strong>☰ 列表视图</strong> 两种模式。网格视图以卡片展示封面和基本信息，列表视图以表格展示详细信息。</p>
+
+<!-- ===================== 第6章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch6"><span class="sec-i i-or">📁</span> 6. 文件操作</h2>
+
+<h3>6.1 上传文件</h3>
+<p><strong>方式一：点击上传</strong> — 点击「📤 上传」按钮，在文件选择器中选择文件。</p>
+<p><strong>方式二：拖拽上传</strong> — 将文件从桌面直接拖拽到知识库页面即可。</p>
+
+<div class="ui-fig">
+<svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="1" y="1" width="498" height="218" rx="10" fill="#fff" stroke="#e0d0b8"/>
+  <text x="20" y="28" fill="#4a3518" font-size="13" font-weight="700">上传列表</text>
+  <!-- 文件1 -->
+  <rect x="14" y="42" width="472" height="44" rx="6" fill="#fefcf6"/>
+  <text x="28" y="60" font-size="14">📄</text>
+  <text x="48" y="60" fill="#4a3518" font-size="12">需求文档v2.pdf</text>
+  <text x="48" y="76" fill="#a09070" font-size="10">12.3 MB</text>
+  <rect x="280" y="56" width="120" height="5" rx="2" fill="#f0e8d8"/>
+  <rect x="280" y="56" width="78" height="5" rx="2" fill="#4aa030"/>
+  <text x="408" y="64" fill="#4aa030" font-size="10" font-weight="600">65%</text>
+  <rect x="438" y="50" width="38" height="22" rx="4" fill="#fef6e8" stroke="#e8d8b8"/>
+  <text x="457" y="65" text-anchor="middle" fill="#a08018" font-size="10">暂停</text>
+  <!-- 文件2 -->
+  <rect x="14" y="94" width="472" height="44" rx="6" fill="#fefcf6"/>
+  <text x="28" y="112" font-size="14">📊</text>
+  <text x="48" y="112" fill="#4a3518" font-size="12">Q1数据报表.xlsx</text>
+  <text x="48" y="128" fill="#a09070" font-size="10">3.5 MB</text>
+  <rect x="280" y="108" width="120" height="5" rx="2" fill="#f0e8d8"/>
+  <rect x="280" y="108" width="120" height="5" rx="2" fill="#4aa030"/>
+  <text x="408" y="116" fill="#4aa030" font-size="10" font-weight="600">100%</text>
+  <text x="448" y="116" fill="#4aa030" font-size="10">✓ 完成</text>
+  <!-- 文件3 -->
+  <rect x="14" y="146" width="472" height="44" rx="6" fill="#fef2ee"/>
+  <text x="28" y="164" font-size="14">📑</text>
+  <text x="48" y="164" fill="#4a3518" font-size="12">产品设计稿.pptx</text>
+  <text x="48" y="180" fill="#a09070" font-size="10">45.8 MB</text>
+  <rect x="280" y="160" width="120" height="5" rx="2" fill="#f0e8d8"/>
+  <rect x="280" y="160" width="36" height="5" rx="2" fill="#c04030"/>
+  <text x="408" y="168" fill="#c04030" font-size="10" font-weight="600">30%</text>
+  <rect x="434" y="154" width="48" height="22" rx="4" fill="#fef2ee" stroke="#f0c8c0"/>
+  <text x="458" y="169" text-anchor="middle" fill="#c04030" font-size="10">继续上传</text>
+  <text x="250" y="210" text-anchor="middle" fill="#b09880" font-size="10" font-style="italic">上传进度面板：显示各文件的上传状态</text>
+</svg>
+<div class="ui-cap">图 6-1：文件上传进度面板 — 支持暂停、继续、断点续传</div>
+</div>
+
+<h4>支持的文件格式</h4>
+<table>
+  <tr><th>分类</th><th>格式</th></tr>
+  <tr><td>文档</td><td>PDF、Word (.doc/.docx)、TXT、Markdown (.md)</td></tr>
+  <tr><td>表格</td><td>Excel (.xls/.xlsx)</td></tr>
+  <tr><td>演示</td><td>PowerPoint (.ppt/.pptx)</td></tr>
+  <tr><td>图片</td><td>PNG、JPG、JPEG、GIF、BMP</td></tr>
+  <tr><td>音频</td><td>MP3、WAV、M4A</td></tr>
+</table>
+
+<h3>6.2 文件处理状态</h3>
+<table>
+  <tr><th>状态</th><th>含义</th><th>操作</th></tr>
+  <tr><td><span class="st-i">待处理</span></td><td>已上传，排队等待解析</td><td>等待</td></tr>
+  <tr><td><span class="st-w">处理中</span></td><td>正在解析文件内容</td><td>等待</td></tr>
+  <tr><td><span class="st-s">已完成</span></td><td>解析成功，可用于问答</td><td>-</td></tr>
+  <tr><td><span class="st-e">失败</span></td><td>解析出错</td><td>点击「重试」</td></tr>
+</table>
+
+<div class="warn"><span class="tip-i">⚠️</span><div><strong>注意：</strong>刷新或关闭浏览器会导致上传中的任务丢失。大文件建议在网络稳定时上传。</div></div>
+
+<h3>6.3 文件管理</h3>
+<ul>
+  <li><strong>新建文件夹</strong>：点击「📁 新建文件夹」按钮，输入名称</li>
+  <li><strong>移动文件</strong>：选中文件 → 点击「移动」→ 选择目标文件夹</li>
+  <li><strong>复制到其他知识库</strong>：选中文件 → 点击「复制到」→ 选择目标知识库</li>
+  <li><strong>重命名</strong>：右键文件 →「重命名」→ 修改文件名</li>
+  <li><strong>删除</strong>：右键文件 →「删除」→ 确认删除</li>
+  <li><strong>下载</strong>：点击文件的下载按钮</li>
+</ul>
+
+<h3>6.4 批量操作</h3>
+<p>勾选多个文件后，页面底部出现批量操作栏，支持 <strong>批量删除</strong>、<strong>批量移动</strong>、<strong>批量下载</strong>。点击「全选」可选中当前目录下所有文件。</p>
+
+<h3>6.5 标签管理</h3>
+<p>选中文件后点击「编辑标签」，可添加/移除标签。标签用于分类筛选，点击标签可筛选出对应文件。</p>
+
+<!-- ===================== 第7章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch7"><span class="sec-i i-wa">🤝</span> 7. 分享与协作</h2>
+
+<h3>7.1 链接分享</h3>
+<div class="steps">
+  <div class="step"><div class="sn">1</div><div class="st"><b>点击「分享」按钮</b><p>在知识库操作中选择分享</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="st"><b>选择权限</b><p>设置查看/编辑权限</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="st"><b>复制链接</b><p>点击「生成链接」→「复制链接」，发送给对方</p></div></div>
+</div>
+
+<h3>7.2 成员分享</h3>
+<div class="steps">
+  <div class="step"><div class="sn">1</div><div class="st"><b>搜索成员</b><p>在分享弹窗的搜索框中输入用户名</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="st"><b>设置权限</b><p>选择该成员的权限等级（查看/编辑/管理员）</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="st"><b>确认添加</b><p>成员被添加后可在「与我协作」中看到该知识库</p></div></div>
+</div>
+
+<h3>7.3 权限说明</h3>
+<table>
+  <tr><th>权限</th><th>查看</th><th>上传</th><th>编辑/删除</th><th>分享</th><th>删库</th></tr>
+  <tr><td>查看者</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr>
+  <tr><td>编辑者</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+  <tr><td>管理员</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+</table>
+
+<h3>7.4 转让管理权</h3>
+<p>点击协作者下拉菜单 →「设为管理者」。仅同校/同机构的协作者可被设为管理者。转让时可选择是否保留自己为协作者。</p>
+
+<!-- ===================== 第8章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch8"><span class="sec-i i-am">🏪</span> 8. 知识广场</h2>
+<p>知识广场展示所有公开的知识库，支持搜索和分类筛选。</p>
+<ul>
+  <li><strong>浏览</strong>：卡片展示名称、描述、创建者、收藏数</li>
+  <li><strong>搜索</strong>：顶部搜索框输入关键词</li>
+  <li><strong>查看详情</strong>：点击卡片进入详情页</li>
+  <li><strong>收藏</strong>：点击收藏按钮，收藏后出现在「我收藏的」</li>
+</ul>
+
+<!-- ===================== 第9章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch9"><span class="sec-i i-or">💡</span> 9. 知识库对话</h2>
+<p>进入某个知识库后，点击「对话」入口进入知识库专属对话界面。</p>
+<ul>
+  <li>欢迎页显示推荐问题列表，点击即可快速提问</li>
+  <li>AI 会优先从当前知识库中检索内容回答</li>
+  <li>支持全屏笔记功能，边对话边记录</li>
+</ul>
+
+<!-- ===================== 第10章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch10"><span class="sec-i i-co">🎙</span> 10. 音频摘要</h2>
+
+<div class="ui-fig">
+<svg viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="1" y="1" width="738" height="318" rx="10" fill="#fff" stroke="#e0d0b8"/>
+  <!-- 顶栏 -->
+  <text x="30" y="28" fill="#b09880" font-size="14">◀</text>
+  <text x="52" y="28" fill="#4a3518" font-size="14" font-weight="700">会议录音-0315.mp3</text>
+  <text x="52" y="44" fill="#a09070" font-size="10">通用模式 · 2026-03-15 14:30</text>
+  <rect x="650" y="12" width="72" height="28" rx="6" fill="#fff" stroke="#ddd"/>
+  <text x="686" y="30" text-anchor="middle" fill="#5a4a40" font-size="11">📥 下载 ▾</text>
+  <line x1="1" y1="56" x2="739" y2="56" stroke="#f0e8d8"/>
+  <!-- 左栏：文字稿 -->
+  <rect x="10" y="64" width="358" height="244" rx="8" fill="#fefcf6"/>
+  <text x="24" y="86" fill="#4a3518" font-size="13" font-weight="700">📝 文字稿</text>
+  <!-- 对话记录 -->
+  <circle cx="32" cy="110" r="8" fill="#e8d8c0"/>
+  <text x="44" y="108" fill="#5a4020" font-size="10" font-weight="600">发言人A</text>
+  <text x="120" y="108" fill="#b09880" font-size="9">00:00:12</text>
+  <text x="44" y="124" fill="#6d5840" font-size="11">大家好，今天主要讨论Q2的产品规划</text>
+  <circle cx="32" cy="150" r="8" fill="#c8e0f0"/>
+  <text x="44" y="148" fill="#5a4020" font-size="10" font-weight="600">发言人B</text>
+  <text x="120" y="148" fill="#b09880" font-size="9">00:01:35</text>
+  <text x="44" y="164" fill="#6d5840" font-size="11">好的，我先汇报一下上季度的数据情况...</text>
+  <circle cx="32" cy="190" r="8" fill="#e8d8c0"/>
+  <text x="44" y="188" fill="#5a4020" font-size="10" font-weight="600">发言人A</text>
+  <text x="120" y="188" fill="#b09880" font-size="9">00:05:20</text>
+  <text x="44" y="204" fill="#6d5840" font-size="11">数据表现不错，下个季度我们重点关注...</text>
+  <!-- 播放器 -->
+  <rect x="18" y="268" width="342" height="32" rx="8" fill="#f0e8dc"/>
+  <text x="32" y="288" fill="#4a3518" font-size="14">▶</text>
+  <rect x="52" y="282" width="200" height="3" rx="1" fill="#ddd0b8"/>
+  <rect x="52" y="282" width="60" height="3" rx="1" fill="#e8b040"/>
+  <text x="264" y="289" fill="#8a7558" font-size="9">01:23 / 15:30</text>
+  <text x="320" y="289" fill="#8a7558" font-size="9">1.0x</text>
+  <text x="345" y="289" fill="#8a7558" font-size="9">🔊</text>
+  <!-- 右栏：AI摘要 -->
+  <line x1="376" y1="64" x2="376" y2="308" stroke="#f0e8d8"/>
+  <rect x="384" y="64" width="348" height="244" rx="8" fill="#fefcf6"/>
+  <text x="398" y="86" fill="#4a3518" font-size="13" font-weight="700">🤖 AI 摘要</text>
+  <text x="398" y="112" fill="#5a4028" font-size="12" font-weight="600">会议要点</text>
+  <text x="398" y="132" fill="#6d5840" font-size="11">1. Q1整体数据表现良好，核心指标达标</text>
+  <text x="398" y="152" fill="#6d5840" font-size="11">2. Q2重点方向：用户增长与留存优化</text>
+  <text x="398" y="172" fill="#6d5840" font-size="11">3. 技术侧需完成架构升级，预计4月底</text>
+  <text x="398" y="200" fill="#5a4028" font-size="12" font-weight="600">待办事项</text>
+  <text x="398" y="220" fill="#6d5840" font-size="11">☐ 产品团队出Q2规划文档（3月25日前）</text>
+  <text x="398" y="240" fill="#6d5840" font-size="11">☐ 技术团队完成性能评估报告</text>
+  <text x="398" y="260" fill="#6d5840" font-size="11">☐ 下次会议：3月22日 10:00</text>
+</svg>
+<div class="ui-cap">图 10-1：音频摘要界面 — 左侧转录文字稿（含播放器）+ 右侧 AI 摘要</div>
+</div>
+
+<div class="steps">
+  <div class="step"><div class="sn">1</div><div class="st"><b>上传音频</b><p>点击上传，选择 MP3/WAV/M4A 格式音频文件</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="st"><b>等待转录</b><p>系统自动转录，进度从 0% 到 100%</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="st"><b>查看文字稿</b><p>左栏显示分发言人的转录文本，点击可定位音频位置</p></div></div>
+  <div class="step"><div class="sn">4</div><div class="st"><b>查看 AI 摘要</b><p>右栏显示 AI 生成的会议要点和待办事项</p></div></div>
+</div>
+<p>右上角「📥 下载」按钮支持导出为 Word 或 PDF 格式。底部播放器支持调整播放速度（0.5x/1x/1.5x/2x）和音量控制。</p>
+
+<!-- ===================== 第11章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch11"><span class="sec-i i-am">📝</span> 11. 灵感笔记</h2>
+
+<div class="ui-fig">
+<svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="1" y="1" width="738" height="338" rx="10" fill="#f5f7fa" stroke="#e0d0b8"/>
+  <!-- 左侧笔记列表 -->
+  <rect x="1" y="1" width="200" height="338" rx="10" fill="#fafbff"/>
+  <rect x="191" y="1" width="10" height="338" fill="#fafbff"/>
+  <line x1="201" y1="1" x2="201" y2="339" stroke="#e8e8f0"/>
+  <text x="16" y="28" fill="#4a3518" font-size="13" font-weight="700">📝 我的笔记</text>
+  <rect x="164" y="12" width="28" height="22" rx="5" fill="#3080e0"/>
+  <text x="178" y="27" text-anchor="middle" fill="#fff" font-size="12">+</text>
+  <!-- 笔记列表 -->
+  <rect x="8" y="42" width="184" height="52" rx="6" fill="#e8f0ff" stroke="#c8d8f0"/>
+  <text x="16" y="60" fill="#2060a0" font-size="11" font-weight="600">Q2产品规划笔记</text>
+  <text x="16" y="78" fill="#8a98b0" font-size="9">今天 14:30 · 自动保存</text>
+  <rect x="8" y="100" width="184" height="52" rx="6" fill="#fff"/>
+  <text x="16" y="118" fill="#4a3518" font-size="11">会议纪要-0315</text>
+  <text x="16" y="136" fill="#a09080" font-size="9">昨天 16:20</text>
+  <rect x="8" y="158" width="184" height="52" rx="6" fill="#fff"/>
+  <text x="16" y="176" fill="#4a3518" font-size="11">技术方案草稿</text>
+  <text x="16" y="194" fill="#a09080" font-size="9">3月12日 10:15</text>
+  <!-- 中间编辑器 -->
+  <rect x="210" y="8" width="340" height="322" rx="8" fill="#fff"/>
+  <!-- 工具栏 -->
+  <rect x="218" y="14" width="324" height="30" rx="4" fill="#fafafa"/>
+  <text x="228" y="33" fill="#6d5840" font-size="11" font-weight="700">B</text>
+  <text x="248" y="33" fill="#6d5840" font-size="11" font-style="italic">I</text>
+  <text x="268" y="33" fill="#6d5840" font-size="11" style="text-decoration:underline">U</text>
+  <line x1="284" y1="20" x2="284" y2="38" stroke="#e0d8d0"/>
+  <text x="296" y="34" fill="#6d5840" font-size="10">H1</text>
+  <text x="318" y="34" fill="#6d5840" font-size="10">H2</text>
+  <line x1="338" y1="20" x2="338" y2="38" stroke="#e0d8d0"/>
+  <text x="350" y="33" fill="#6d5840" font-size="11">☰</text>
+  <text x="370" y="33" fill="#6d5840" font-size="11">≡</text>
+  <line x1="386" y1="20" x2="386" y2="38" stroke="#e0d8d0"/>
+  <text x="398" y="34" fill="#6d5840" font-size="10">🔗</text>
+  <text x="418" y="34" fill="#6d5840" font-size="10">🖼</text>
+  <!-- 加入知识库按钮 -->
+  <rect x="480" y="16" width="56" height="24" rx="5" fill="#fef6e8" stroke="#e8d8b8"/>
+  <text x="508" y="32" text-anchor="middle" fill="#a08018" font-size="9">加入知识库</text>
+  <!-- 编辑内容 -->
+  <text x="226" y="68" fill="#3d2e1e" font-size="16" font-weight="700">Q2产品规划笔记</text>
+  <text x="226" y="94" fill="#5a4028" font-size="13" font-weight="600">核心目标</text>
+  <text x="226" y="114" fill="#6d5840" font-size="11">1. 用户增长：DAU 提升 30%</text>
+  <text x="226" y="132" fill="#6d5840" font-size="11">2. 功能迭代：完成知识库 V2 升级</text>
+  <text x="226" y="150" fill="#6d5840" font-size="11">3. 体验优化：对话响应速度 &lt; 2s</text>
+  <text x="226" y="178" fill="#5a4028" font-size="13" font-weight="600">关键里程碑</text>
+  <text x="226" y="198" fill="#6d5840" font-size="11">• 3月底：完成需求评审</text>
+  <text x="226" y="216" fill="#6d5840" font-size="11">• 4月中：完成核心功能开发</text>
+  <text x="226" y="234" fill="#6d5840" font-size="11">• 5月初：内测与Bug修复</text>
+  <!-- 保存状态 -->
+  <text x="226" y="318" fill="#4aa030" font-size="10">✓ 已自动保存</text>
+  <!-- 右侧AI助手 -->
+  <line x1="558" y1="8" x2="558" y2="330" stroke="#e8e8f0"/>
+  <rect x="558" y="8" width="180" height="322" rx="8" fill="#fafbff"/>
+  <text x="574" y="32" fill="#4a3518" font-size="12" font-weight="700">🤖 AI 助手</text>
+  <!-- 建议卡片 -->
+  <rect x="566" y="44" width="164" height="36" rx="6" fill="#fef6e8" stroke="#f0ddb8"/>
+  <text x="578" y="66" fill="#8a6818" font-size="10">💡 帮我完善这份规划</text>
+  <rect x="566" y="86" width="164" height="36" rx="6" fill="#fef6e8" stroke="#f0ddb8"/>
+  <text x="578" y="108" fill="#8a6818" font-size="10">📊 生成数据分析</text>
+  <rect x="566" y="128" width="164" height="36" rx="6" fill="#fef6e8" stroke="#f0ddb8"/>
+  <text x="578" y="150" fill="#8a6818" font-size="10">✏️ 润色文字表达</text>
+  <!-- AI对话区 -->
+  <rect x="566" y="286" width="164" height="30" rx="6" fill="#fff" stroke="#ddd"/>
+  <text x="578" y="305" fill="#b09880" font-size="10">输入问题...</text>
+</svg>
+<div class="ui-cap">图 11-1：灵感笔记界面 — 左侧笔记列表 + 中间编辑器 + 右侧 AI 助手</div>
+</div>
+
+<ul>
+  <li><strong>创建笔记</strong>：点击左上角「+」按钮</li>
+  <li><strong>自动保存</strong>：编辑后几秒内自动保存，状态栏显示「✓ 已自动保存」</li>
+  <li><strong>格式编辑</strong>：工具栏支持加粗、斜体、标题、列表、链接、图片等</li>
+  <li><strong>加入知识库</strong>：点击右上角「加入知识库」将笔记保存到指定知识库</li>
+  <li><strong>AI 助手</strong>：右侧面板提供 AI 辅助，可帮助完善、分析、润色笔记内容</li>
+  <li><strong>删除笔记</strong>：在操作菜单中选择删除（不可恢复）</li>
+</ul>
+
+<!-- ===================== 第12章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch12"><span class="sec-i i-or">👁</span> 12. 文件预览</h2>
+<p>在知识库中点击文件名即可打开在线预览。</p>
+<table>
+  <tr><th>格式</th><th>预览效果</th><th>操作</th></tr>
+  <tr><td>PDF</td><td>逐页渲染，保留原格式</td><td>翻页、缩放、目录跳转</td></tr>
+  <tr><td>Word (.docx)</td><td>格式化文档展示</td><td>滚动浏览</td></tr>
+  <tr><td>Excel (.xlsx)</td><td>表格视图</td><td>多 Sheet 切换</td></tr>
+  <tr><td>PPT (.pptx)</td><td>幻灯片浏览</td><td>翻页</td></tr>
+  <tr><td>图片</td><td>图片浏览器</td><td>缩放、旋转</td></tr>
+  <tr><td>Markdown</td><td>渲染后展示</td><td>滚动浏览</td></tr>
+</table>
+<p>文件过大时会显示提示页面，建议下载到本地使用专业软件查看。预览页右侧可能显示与文件相关的推荐问题。</p>
+
+<!-- ===================== 第13章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch13"><span class="sec-i i-wa">✏️</span> 13. 富文本编辑器</h2>
+<h3>13.1 工具栏功能</h3>
+<table>
+  <tr><th>分组</th><th>按钮</th></tr>
+  <tr><td>文字格式</td><td><strong>B</strong> 加粗、<em>I</em> 斜体、<u>U</u> 下划线、<del>S</del> 删除线</td></tr>
+  <tr><td>段落</td><td>H1~H6 标题、正文</td></tr>
+  <tr><td>列表</td><td>有序列表、无序列表</td></tr>
+  <tr><td>对齐</td><td>左对齐、居中、右对齐</td></tr>
+  <tr><td>插入</td><td>链接 🔗、图片 🖼、表格、公式、分割线</td></tr>
+  <tr><td>操作</td><td>撤销、重做</td></tr>
+</table>
+
+<h3>13.2 AI 优化</h3>
+<p>选中文本后点击 AI 优化按钮，可选择：</p>
+<ul>
+  <li><strong>润色</strong> — 优化语言表达</li>
+  <li><strong>扩写</strong> — 扩展内容</li>
+  <li><strong>缩写</strong> — 精简压缩</li>
+  <li><strong>翻译</strong> — 翻译为指定语言</li>
+  <li><strong>改写</strong> — 用不同方式重新表达</li>
+</ul>
+<p>优化结果可选择「接受」应用或「拒绝」保留原文。</p>
+
+<h3>13.3 插入公式</h3>
+<p>点击工具栏公式按钮，在弹窗中输入 LaTeX 代码（如 <code>\frac{a}{b}</code>），右侧实时预览，确认后插入编辑器。</p>
+
+<!-- ===================== 第14章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch14"><span class="sec-i i-co">📺</span> 14. 直播与数字人</h2>
+<h3>14.1 直播视频</h3>
+<ul>
+  <li>进入直播页面后视频自动加载播放</li>
+  <li>多路直播支持切换主/副画面</li>
+  <li>网络中断后会自动尝试重连</li>
+</ul>
+<h3>14.2 数字人交互</h3>
+<ul>
+  <li>数字人是 AI 驱动的虚拟形象，支持语音交互</li>
+  <li>进入页面后等待数字人加载</li>
+  <li>通过文字或语音与数字人对话，数字人以语音+口型动画回复</li>
+</ul>
+
+<!-- ===================== 第15章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch15"><span class="sec-i i-am">⚙️</span> 15. 管理后台（管理员）</h2>
+<div class="tip"><span class="tip-i">ℹ️</span><div>以下功能仅对拥有管理员权限的用户可见。</div></div>
+<ul>
+  <li><strong>知识库审核</strong>：审批用户的公开知识库申请，选择「通过」或「拒绝」</li>
+  <li><strong>存储管理</strong>：查看各用户存储占用，调整配额</li>
+</ul>
+
+<!-- ===================== 第16章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch16"><span class="sec-i i-or">📱</span> 16. H5 移动端</h2>
+
+<div class="ui-fig">
+<svg viewBox="0 0 280 480" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <!-- 手机外框 -->
+  <rect x="1" y="1" width="278" height="478" rx="24" fill="#fff" stroke="#d0c0a8" stroke-width="2"/>
+  <!-- 状态栏 -->
+  <text x="20" y="22" fill="#4a3518" font-size="10" font-weight="600">9:41</text>
+  <text x="240" y="22" fill="#4a3518" font-size="10">📶 🔋</text>
+  <!-- 顶栏 -->
+  <rect x="6" y="30" width="268" height="40" fill="#fff"/>
+  <text x="140" y="55" text-anchor="middle" fill="#4a3518" font-size="14" font-weight="700">AI 对话</text>
+  <line x1="6" y1="70" x2="274" y2="70" stroke="#f0e8d8"/>
+  <!-- 消息 -->
+  <rect x="80" y="84" width="180" height="28" rx="10" fill="#e8f0ff"/>
+  <text x="92" y="102" fill="#2060a0" font-size="11">帮我翻译一段英文</text>
+  <rect x="16" y="122" width="220" height="80" rx="10" fill="#f8f8f8"/>
+  <circle cx="30" cy="136" r="10" fill="#e8b040"/>
+  <text x="30" y="140" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">AI</text>
+  <text x="46" y="140" fill="#4a3518" font-size="10" font-weight="600">智能助手</text>
+  <text x="26" y="160" fill="#6d5840" font-size="10">好的，请把需要翻译的英文</text>
+  <text x="26" y="176" fill="#6d5840" font-size="10">发给我，我来为您翻译。</text>
+  <text x="26" y="192" fill="#b09880" font-size="8">👍  👎  📋</text>
+  <!-- 推荐问题 -->
+  <rect x="16" y="216" width="180" height="22" rx="5" fill="#fef6e8" stroke="#f0ddb8"/>
+  <text x="26" y="231" fill="#8a6818" font-size="9">💡 帮我写一封邮件</text>
+  <rect x="16" y="244" width="180" height="22" rx="5" fill="#fef6e8" stroke="#f0ddb8"/>
+  <text x="26" y="259" fill="#8a6818" font-size="9">📊 分析这组数据</text>
+  <!-- 输入框 -->
+  <rect x="10" y="410" width="260" height="38" rx="10" fill="#f8f8f8" stroke="#e0d0b8"/>
+  <text x="44" y="433" fill="#b09880" font-size="11">输入问题...</text>
+  <text x="22" y="434" font-size="14">📎</text>
+  <rect x="234" y="416" width="28" height="26" rx="6" fill="#e8b040"/>
+  <text x="248" y="433" text-anchor="middle" fill="#fff" font-size="12">→</text>
+  <!-- 底部导航 -->
+  <line x1="6" y1="454" x2="274" y2="454" stroke="#f0e8d8"/>
+  <text x="50" y="472" text-anchor="middle" fill="#e8b040" font-size="9" font-weight="700">💬</text>
+  <text x="50" y="478" text-anchor="middle" fill="#e8b040" font-size="7">对话</text>
+  <text x="140" y="472" text-anchor="middle" fill="#a09080" font-size="9">📚</text>
+  <text x="140" y="478" text-anchor="middle" fill="#a09080" font-size="7">知识库</text>
+  <text x="230" y="472" text-anchor="middle" fill="#a09080" font-size="9">👤</text>
+  <text x="230" y="478" text-anchor="middle" fill="#a09080" font-size="7">我的</text>
+</svg>
+<div class="ui-cap">图 16-1：H5 移动端对话界面 — 适配触屏操作</div>
+</div>
+
+<p>通过手机浏览器或微信内置浏览器访问 H5 版本。</p>
+<table>
+  <tr><th>操作</th><th>Web 端</th><th>H5 端</th></tr>
+  <tr><td>右键菜单</td><td>鼠标右键</td><td>长按弹出</td></tr>
+  <tr><td>文件上传</td><td>拖拽/选择</td><td>相册/文件选择</td></tr>
+  <tr><td>滚动</td><td>鼠标滚轮</td><td>触摸滑动</td></tr>
+  <tr><td>缩放</td><td>按钮/滚轮</td><td>双指缩放</td></tr>
+</table>
+
+<!-- ===================== 第17章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch17"><span class="sec-i i-co">❓</span> 17. 常见问题</h2>
+
+<h4>Q：无法登录，页面一直跳转</h4>
+<p>清除浏览器缓存和 Cookie → 关闭浏览器重新打开 → 检查网络连接。</p>
+
+<h4>Q：文件上传失败</h4>
+<p>检查：文件格式是否支持、文件大小是否超限、存储容量是否充足、网络是否稳定。</p>
+
+<h4>Q：文件一直显示「处理中」</h4>
+<p>大文件处理需要时间。长时间无变化请刷新页面查看最新状态，如显示「失败」可点击重试。</p>
+
+<h4>Q：AI 回复与问题不相关</h4>
+<p>使用更具体的描述、选择相关知识库、提供更多上下文信息。</p>
+
+<h4>Q：看不到某些按钮或功能</h4>
+<p>您可能没有对应权限。只有管理员才能删除知识库、管理权限等。请联系知识库管理员。</p>
+
+<h4>Q：页面显示「无网络连接」</h4>
+<p>检查电脑网络连接（WiFi 或网线），恢复网络后页面会自动恢复。</p>
+
+<!-- ===================== 第18章 ===================== -->
+<hr class="divider">
+<h2 class="sec ch" id="ch18"><span class="sec-i i-am">📋</span> 18. 附录</h2>
+
+<h3>A. 快捷键一览</h3>
+<table>
+  <tr><th>快捷键</th><th>功能</th><th>场景</th></tr>
+  <tr><td><span class="kbd">Enter</span></td><td>发送消息</td><td>对话输入框</td></tr>
+  <tr><td><span class="kbd">Shift</span>+<span class="kbd">Enter</span></td><td>换行</td><td>对话输入框</td></tr>
+  <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">B</span></td><td>加粗</td><td>编辑器</td></tr>
+  <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">I</span></td><td>斜体</td><td>编辑器</td></tr>
+  <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">U</span></td><td>下划线</td><td>编辑器</td></tr>
+  <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">Z</span></td><td>撤销</td><td>编辑器</td></tr>
+  <tr><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">Z</span></td><td>重做</td><td>编辑器</td></tr>
+</table>
+
+<h3>B. 术语表</h3>
+<table>
+  <tr><th>术语</th><th>说明</th></tr>
+  <tr><td>知识库</td><td>存储和组织文档的容器，文件解析后可被 AI 引用回答</td></tr>
+  <tr><td>知识广场</td><td>公开的知识库市场，所有用户可浏览</td></tr>
+  <tr><td>SSO</td><td>单点登录（Single Sign-On），企业统一认证</td></tr>
+  <tr><td>断点续传</td><td>上传中断后可从中断处继续，无需重新上传</td></tr>
+  <tr><td>MD5</td><td>文件校验码，用于验证文件完整性和秒传判断</td></tr>
+  <tr><td>转录</td><td>将音频内容自动转换为文字</td></tr>
+  <tr><td>数字人</td><td>AI 驱动的虚拟人物形象，支持语音交互</td></tr>
+</table>
+
+<h3>C. 联系支持</h3>
+<p>遇到未解决的问题，请联系 <strong>系统管理员</strong>（权限/账户/配置）或 <strong>技术支持团队</strong>（系统故障/功能异常）。</p>
+
+<p style="text-align:center;color:#b09880;margin-top:48px;font-size:12px;border-top:1px solid #e8d8b8;padding-top:20px">
+  智能助手平台 · 用户操作手册 v1.0 · 2026-03-18<br>
+  科大讯飞股份有限公司
+</p>
+
+</div>
+
+<!-- 侧边栏高亮脚本 -->
+<script>
+const links=document.querySelectorAll('.nav-a[href]');
+const secs=document.querySelectorAll('.ch');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
+  links.forEach(a=>{a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+});
+</script>
+</body>
+</html>
